@@ -1,0 +1,21 @@
+name: PHP Check
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Run PHP file
+        run: php index.php
